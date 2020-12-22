@@ -1,0 +1,1 @@
+This page deals with how the SenseGlove's Haptic commands work
