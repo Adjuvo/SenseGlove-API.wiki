@@ -17,5 +17,7 @@ This guide deals with installing and working with the SenseCom executable.
 _Basic instructions - showing a basic UI_
 
 ## Firmware out of date
-When you see an exclamation mark next to your glove icon, that means its Firmware is out of date.
+The exclamation mark on the SenseCom UI indicates that your device is running on an older firmware version. (The current expected version being v4.8 and above). This should not affect the main functionality of your device, as we keep the API backwards compatible as far as possible.
+
+We are planning to have SenseCom handle firmware updates in the future. For now, if you wish to update your SenseGlove firmware, you can find instructions at; https://github.com/Adjuvo/firmware-releases. However, if you're not experiencing any issues with your glove hardware, we recommend leaving it as is.
 
