@@ -5,6 +5,7 @@ The SenseGlove API consists of two main parts: A "connection library", called **
 
 (This wiki page is a work in progress. The links that are clickable are in place)
 - Standalone Applications (without SenseCom)
+- Core API Architecture
 - HandPose
 - Profiles
 - Manual Calibration
