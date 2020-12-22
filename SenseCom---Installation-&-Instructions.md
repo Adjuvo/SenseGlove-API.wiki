@@ -13,3 +13,9 @@ This guide deals with installing and working with the SenseCom executable.
 3. Ensure that you have set the permissions for SenseCom to use your serial ports via the _"sudo adduser $USER dialout"_ command.
 4. Run SenseCom.x86_64 [SenseCom/Linux](https://github.com/Adjuvo/SenseGlove-API/tree/master/SenseCom/Linux)
 
+# Instructions
+_Basic instructions - showing a basic UI_
+
+## Firmware out of date
+When you see an exclamation mark next to your glove icon, that means its Firmware is out of date.
+
