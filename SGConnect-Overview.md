@@ -16,10 +16,10 @@ This method of separating communication grants the following benefits:
 SenseCom is essentially a user-interface around the data received from the SGConnect process. It uses the SGCore library to choose which icons to use for each device.
 
 # Multiple programs using SGConnect
-Only one program can initialize the SGConnect background process, and that program is responsible for keeping that process alive. When it goes out of scope, so should the other programs.
+It is possible to run SenseCom and any combination of programs (that use the SGConnect library) at the same time. However, the first process to Initialize the scanning process will be the one to keep it alive. If that program is shut down, the scanning resources will go out of scope. This means that other processes that are still running will no longer have access to the latest data, and no haptics will be sent.
 
 
-# Functions of SGConnect
+# SGConnect Functions
 
 ### ScanningActive() : bool
 Returns true if there is already an SGConnect background process running anywhere on the machine. This function is also called during the Init() function.
