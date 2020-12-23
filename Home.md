@@ -5,7 +5,7 @@ The SenseGlove API consists of two main parts: A "connection library", called **
 
 (This wiki page is a work in progress. The links that are clickable are in place)
 - [SenseCom Instructions](https://github.com/Adjuvo/SenseGlove-API/wiki/SenseCom---Installation-&-Instructions)
-- Standalone Applications (without SenseCom)
+- [Working with SGConnect (without SenseCom)](https://github.com/Adjuvo/SenseGlove-API/wiki/SGConnect-Overview)
 - Core API Architecture
 - HandPose
 - Profiles
