@@ -6,4 +6,4 @@ It also takes a few seconds to establish a connection with the gloves (especiall
 
 **Q: Can I create an application that doesn't need a separate program to run?**
 
-A: Yes, you can include the SGConnect library into your project, which will allow you to start its background process to exchange data with your gloves. Keep in mind that your application should then also properly dispose of these resources when your program no longer needs it. You can find an example C++ implementation of this in the [C++ Standalone Folder](https://github.com/Adjuvo/SenseGlove-API/tree/master/Examples/CppStandaloneProject).
+A: Yes, you can include the SGConnect library into your project, which will allow you to start its background process to exchange data with your gloves. Keep in mind that your application should then also properly dispose of these resources when your program no longer needs it. You can find a helpful [code reference on this wiki](https://github.com/Adjuvo/SenseGlove-API/wiki/SGConnect-Overview#sgconnect-functions), and  an example C++ implementation in the [C++ Standalone Folder](https://github.com/Adjuvo/SenseGlove-API/tree/master/Examples/CppStandaloneProject).
