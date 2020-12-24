@@ -1,7 +1,7 @@
 This page deals with the inner workings of the SGConnect library, how you can use it and what that means for SenseCom.
 
 # The SGConnect Library
-This library is used to start up and dispose of a background process, which will search for and exchange data with SenseGlove devices. Every 5 milliseconds, a device's latest data will be written to a specific block of [Shared Memory](https://en.wikipedia.org/wiki/Shared_memory) and any haptic commands in that memory are sent to the device. There is little to no data processing happening on the SGConnect side: "Packets" are passed directly between the device(s) and Shared Memory. These packets are then parsed by the Core Library into useable classes and structs.
+This library is used to start up and dispose of a background process, which will search for and exchange data with SenseGlove devices. Every 5 milliseconds, a device's latest data will be written to a specific block of [Shared Memory](https://en.wikipedia.org/wiki/Shared_memory) and any haptic commands in that memory are sent to the device. There is little to no data processing happening on the SGConnect side: "Packets" are passed directly between the device(s) and Shared Memory. These packets can then be parsed by any version of the SenseGlove Core Library into useable classes and structs.
 
 
 This method of separating communication grants the following benefits:
