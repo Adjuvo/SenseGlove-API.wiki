@@ -38,9 +38,11 @@ Returns true if there is already an SGConnect background process running anywher
 Attempts to initialize the scanning process. If the return value is 1 or greater, it succeeded. However, it will take a few seconds before any devices are connected and detected!
 |Init value|Meaning|
 |---|---|
-|-1|The current system is missing dependencies that SGConnect relies on. Refer to the [SenseCom installation](https://github.com/Adjuvo/SenseGlove-API/wiki/SenseCom---Installation-&-Instructions) page for more details.|
-|0|Could not initialize scanning, as it was already initialized from either this process or another process.|
-|1|Succesfully initialized the scanning process.|
+|-3|An Unexpected error occured. Please try again.|
+|-2|Device Scanning is already running within a different program.|
+|-1|Device Scanning already being initialized (function called twice in short succession).|
+|0|Device Scanning is already running in within this program.|
+|1|Succesfully started up DeviceScanning from the current program.|
 
 ### SGConnect::Dispose() : int
 Disconnects from all devices, and cleans up unmanaged resources. Can only be successfully called from the process that Initialized the scanning process. 
@@ -48,9 +50,11 @@ Disconnects from all devices, and cleans up unmanaged resources. Can only be suc
 **Important Note**: This function is blocking, and it will take a few seconds to enforce a disconnect, especially when dealing with Bluetooth connections.
 |Dispose value|Meaning|
 |---|---|
-|-1|The current system is missing dependencies that SGConnect relies on. Refer to the [SenseCom installation](https://github.com/Adjuvo/SenseGlove-API/wiki/SenseCom---Installation-&-Instructions) page for more details.|
-|0|Could not dispose of the scanning resources; either it is not yet running, or a different process is responsible for it.|
-|1|Succesfully disposed of the scanning process and its resources.|
+|-3|An Unexpected error occured. Please try again.|
+|-2|Not allowed to dispose of Device Scanning because this is not the program which started it.|
+|-1|Device Scanning is currently being disposed off. This takes a second or two. (function called twice in short succession).|
+|0|There is no deviceScanner running from any program, so disposing is skipped.|
+|1|Succesfully disposed of DeviceScanner resources.|
 
 ### SGConnect::ScanState() : int
 A more extensive version of the ScanningActive() function. it returns an integer value that represents more details about the SGConnect background process that might be running. If the value is 1 or greater, a background process is indeed active.
