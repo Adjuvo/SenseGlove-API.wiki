@@ -27,4 +27,19 @@ mySenseGlove.SendHaptics(new SGCore.Haptics.SG_BuzzCmd(0, 80, 0, 0, 0)); //1: vi
 mySenseGlove.SendHaptics(new SGCore.Haptics.SG_BuzzCmd(50, 0, 0, 0, 0)); //2: vibrate the thumb at 50% intensity.
 // Only the thumb will vibrate, because the first command was overridden by the second one
 ```
-However, buzz motor commands and force-feedback commands are handled independently.
+As indicated before, sending only Buzz commands will not affect your last Force-Feedback command and vice versa. You could opt to handle these separately, should you so desire.
+
+
+# Force-Feedback parameters
+A Force-Feedback command consists of a single integer value between 0 and 100, which represents the voltage sent to the actuator inside the brake housing. Sending a value of 0 will set the motor voltage to 0V, while sending 100 will set the actuator voltage to maximum (24V). This actuator controls the brake force on the cables running through the exoskeleton. The SenseGlove hardware cannot pull on said cables, only apply a braking force. There is currently no control system inside the API or SenseGlove to determine when Force-Feedback should disengage again.
+
+Please note that activating the Force-Feedback will lock the cable to a certain length: Locking the cable (magnitude = 100%) when the finger is semi-flexed will mean that this finger shouldn't be able to flex further. However, the user is still free to extend their fingers and, since the cable is now locked, it won't retract to keep up with the motion anymore. The user is free to then flex again up to the original point. 
+
+Until a proper Voltage-Force mapping is done, use the following guidelines from our CTO to help you determine what to send and when:
+
+There isn't any force added to our cables until the PWM duty cycle reaches 60%, and the maximum force is reached when the signal reaches 100%. Using a test setup involving a digital force-sensor, we determined that a brake housing operating at 24V can pull up to 40N before slipping occurs. Once it drops below 30% again, the force on the cables will fall back to 0N.
+
+# Buzz Motor Parameters
+The Magnitude parameter of the Buzz Motors determines the intensity of the vibration (a.k.a. the Amplitude). With the Eccentric Rotating Mass (ERM) actuators in the DK1, it is impossible to change the frequency of the vibration.
+
+Generally the vibration motors won't start spinning until a Magnitude of 30% is given.
