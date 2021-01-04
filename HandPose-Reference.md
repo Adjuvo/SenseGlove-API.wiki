@@ -7,11 +7,11 @@ The HandPose is a class containing all positions- and rotations that can be used
 
 The **isRight** boolean variable shows that this HandPose was generated for a right hand (if true) - or left hand (if false). Its mainly used to match a HandPose to the appropriate (virtual) hand.
 
-The **handAngles** parameter represents the articulation of the finger's joints, in radians, relative to the previous hand bone. It is a 5x3 array of Vectors (Vect3D), which represents these angles as Pronation/Supination (x), Flexion/Extension (y) and Abduction/Adduction (z) of said joint. The first index indicates the finger, while the second indicates the joint of said finger. It does not include the fingertip. 
+The **handAngles** parameter represents the articulation of the finger's joints, in radians, relative to the previous hand bone. It is a 5x3 array of Vectors (Vect3D), which represents these angles as Pronation/Supination (x), Flexion/Extension (y) and Abduction/Adduction (z) of said joint. The first index indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger. It does not include the fingertip. 
 
-The **jointPositions** represent the position of the hand joints in 3D space, in millimeters, relative to the wrist (0, 0, 0).  JointPositions is a 5x4 array of Vectors (Vect3D). The first index of this array indicates the finger, while the second indicates the joint of said finger, including the fingertips. Use these to draw a wireframe, or to calculate the distance between finger joints.
+The **jointPositions** represent the position of the hand joints in 3D space, in millimeters, relative to the wrist (0, 0, 0).  JointPositions is a 5x4 array of Vectors (Vect3D). The first index of this array indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger, including the fingertips. Use these to draw a wireframe, or to calculate the distance between finger joints.
 
-The **jointRotations** represent the 3D (quaternion) rotation relative to the wrist. Note that "relative to the wrist" does not take into account the (IMU) rotation of the glove. JointRotations is a 5x4 array of Quaternions (Quat). The first index indicates the finger, while the second indicates the joint of said finger, including the fingertips. 
+The **jointRotations** represent the 3D (quaternion) rotation relative to the wrist. Note that "relative to the wrist" does not take into account the (IMU) rotation of the glove. JointRotations is a 5x4 array of Quaternions (Quat). The first index indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger, including the fingertips. 
 
 
 
