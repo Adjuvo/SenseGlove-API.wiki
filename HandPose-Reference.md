@@ -11,7 +11,7 @@ The **handAngles** parameter represents the articulation of the finger's joints,
 
 The **jointPositions** represent the position of the hand joints in 3D space, in millimeters, relative to the wrist (0, 0, 0).  JointPositions is a 5x4 array of Vectors (Vect3D). The first index of this array indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger, including the fingertips. Use these to draw a wireframe, or to calculate the distance between finger joints.
 
-The **jointRotations** represent the 3D (quaternion) rotation relative to the wrist. Note that "relative to the wrist" does not take into account the (IMU) rotation of the glove. JointRotations is a 5x4 array of Quaternions (Quat). The first index indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger, including the fingertips. 
+The **jointRotations** represent the 3D (quaternion) rotation relative to the wrist. Note that "relative to the wrist" does not take into account the (IMU) rotation of the glove. JointRotations is a 5x4 array of Quaternions (Quat). The first index indicates the finger, from thumb (0) to pinky (4), while the second indicates the joint of said finger, including the fingertips. By 'multiplying' the output quaternions of each joint with the quaternion rotation of the wrist, you can get each rotation in your world space.
 
 
 
@@ -27,4 +27,12 @@ When working with joint angles, note that pronation/supination and abduction/add
 - Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the z-axis (yaw)  
 
 ## Mapping a HandPose to a Virtual Hand Model
-(WIP)
+
+### Using the SenseGlove Unity SDK
+SG_HandAnimator & SG_HandModelInfo
+
+### Using your own animation method
+This greatly depends if you're using articulation angles or quaternion rotations (relative to the wrist, or to the world origin)
+
+
+
