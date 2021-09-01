@@ -26,6 +26,8 @@ When working with joint angles, note that pronation/supination and abduction/add
 - Flexion / Extension of the finger is the angle around the y-axis (pitch)
 - Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the z-axis (yaw)  
 
+![Coordinate System - Visualized](https://user-images.githubusercontent.com/18416131/131631697-ebd58273-c5a8-4ddb-97de-c605b0b4e57e.png)
+
 ## Mapping a HandPose to a Virtual Hand Model
 
 ### Using the SenseGlove Unity SDK
